@@ -1,0 +1,111 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>NeuraTend AI - Smart Campus BY F-SOCIETY</title>
+<link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="auth-view" class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <div>
+        <h1>NeuraTend <span>AI</span></h1>
+        <p class="muted">Smart Campus Intelligence</p>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="login">Login</button>
+      <button class="tab" data-tab="register">Register</button>
+    </div>
+    <form id="login-form" class="form">
+      <label>Email<input type="email" name="email" required value="admin@neuratend.local" /></label>
+      <label>Password<input type="password" name="password" required value="admin123" /></label>
+      <button class="btn glow" type="submit">Sign In</button>
+      <div class="hint muted">Try: admin@neuratend.local / admin123</div>
+    </form>
+    <form id="register-form" class="form hidden">
+      <label>Name<input name="name" required /></label>
+      <label>Email<input type="email" name="email" required /></label>
+      <label>Password<input type="password" name="password" required /></label>
+      <label>Role
+        <select name="role"><option value="student">Student</option><option value="teacher">Teacher</option></select>
+      </label>
+      <button class="btn glow" type="submit">Create Account</button>
+    </form>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app-view" class="hidden">
+  <aside class="sidebar">
+    <div class="brand small">
+      <div class="logo-dot"></div>
+      <div><h2>NeuraTend</h2><p class="muted">AI Campus</p></div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <div id="me-card" class="me-card"></div>
+      <button id="logout-btn" class="btn ghost">Logout</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h2 id="page-title">Dashboard</h2>
+        <p class="muted" id="page-sub">Welcome back.</p>
+      </div>
+      <div class="topbar-right">
+        <span id="clock" class="clock"></span>
+        <button id="ai-chat-btn" class="btn ai-btn" title="AI Assistant">🤖 AI</button>
+        <button id="sos-btn" class="btn danger pulse">SOS</button>
+      </div>
+    </header>
+
+    <div id="emergency-banner" class="emergency hidden"></div>
+    <section id="page"></section>
+  </main>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- Modal -->
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <header><h3 id="modal-title"></h3><button id="modal-close" class="x" aria-label="Close modal">&times;</button></header>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- AI Chat Modal -->
+<div id="ai-chat-modal" class="modal hidden">
+  <div class="modal-card ai-chat-modal">
+    <header>
+      <h3>🤖 AI Assistant</h3>
+      <button id="ai-chat-close" class="x" aria-label="Close chat">&times;</button>
+    </header>
+    <div id="ai-chat-body" class="ai-chat-body">
+      <div id="ai-chat-messages" class="ai-chat-messages"></div>
+      <div id="ai-chat-suggestions" class="ai-chat-suggestions">
+        <button class="suggestion-btn" data-msg="Is Fayaz sir present today?">Is Fayaz sir present today?</button>
+        <button class="suggestion-btn" data-msg="Show my attendance">Show my attendance</button>
+        <button class="suggestion-btn" data-msg="Am I at risk?">Am I at risk?</button>
+        <button class="suggestion-btn" data-msg="Today's events">Today's events</button>
+      </div>
+      <form id="ai-chat-form" class="ai-chat-form">
+        <input type="text" id="ai-chat-input" placeholder="Ask me anything about campus..." autocomplete="off" />
+        <button type="submit" class="btn glow">Send</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
